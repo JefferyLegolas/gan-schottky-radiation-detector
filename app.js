@@ -37,7 +37,7 @@
       <td class="mono">${r.T} K</td>
       <td class="mono accent-sky">${r.phiW.toFixed(4)}</td>
       <td class="mono">${r.nW.toFixed(3)}</td>
-      <td class="mono" style="color:#fbbf24">${r.phiN.toFixed(4)}</td>
+      <td class="mono" style="color:#e5a93b">${r.phiN.toFixed(4)}</td>
       <td class="mono">${r.nN.toFixed(3)}</td>
     </tr>
   `).join("");
@@ -301,7 +301,7 @@
 
     const pad = { l: 64, r: 28, t: 26, b: 42 };
     const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
-    ctx.fillStyle = "#080f1a"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#111513"; ctx.fillRect(0, 0, W, H);
     ctx.font = "11px ui-monospace, monospace";
 
     const showW = activeDev === "both" || activeDev === "with";
@@ -321,16 +321,16 @@
       const yTicks = logMode ? [1e-6, 1e-4, 1e-2, 1, 100, 1e4] : [0, 200, 400, 600, 800, 1000];
       yTicks.forEach((yt) => {
         const y = yOf(yt);
-        ctx.strokeStyle = "rgba(148,163,184,0.1)";
+        ctx.strokeStyle = "rgba(244,244,237,0.1)";
         ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
-        ctx.fillStyle = "#94a3b8";
+        ctx.fillStyle = "#a6aea0";
         ctx.fillText(logMode ? yt.toExponential(0) : `${yt}`, 8, y + 4);
       });
 
       // 100 A/cm2 Von reference line
-      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(52,211,153,0.45)";
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(244,244,237,0.4)";
       ctx.beginPath(); ctx.moveTo(pad.l, yOf(100)); ctx.lineTo(W - pad.r, yOf(100)); ctx.stroke();
-      ctx.fillStyle = "#34d399"; ctx.fillText("J = 100 A/cm² (Von reference)", pad.l + 8, yOf(100) - 6);
+      ctx.fillStyle = "#f4f4ed"; ctx.fillText("J = 100 A/cm² (Von reference)", pad.l + 8, yOf(100) - 6);
       ctx.restore();
 
       const drawSeries = (phi, n, rs, col) => {
@@ -343,21 +343,20 @@
         }
         ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.stroke();
       };
-      // Rs calibrated to Thesis Chapter 8 (With SiO2: ~0.0042 Ω·cm², Without: ~0.0020 Ω·cm²)
-      if (showW) drawSeries(row.phiW, row.nW, row.ronW / 1000, "#38bdf8");
-      if (showN) drawSeries(row.phiN, row.nN, row.ronN / 1000, "#fbbf24");
+      if (showW) drawSeries(row.phiW, row.nW, row.ronW / 1000, "#d2ff00");
+      if (showN) drawSeries(row.phiN, row.nN, row.ronN / 1000, "#e5a93b");
 
       [0, 0.5, 1.0, 1.5, 2.0].forEach((v) => {
-        ctx.fillStyle = "#94a3b8"; ctx.fillText(`${v.toFixed(1)} V`, xOf(v) - 12, H - 14);
+        ctx.fillStyle = "#a6aea0"; ctx.fillText(`${v.toFixed(1)} V`, xOf(v) - 12, H - 14);
       });
-      ctx.fillStyle = "#cbd5e1"; ctx.fillText(`Forward J–V (${logMode ? "Log" : "Linear"}) @ ${row.T} K`, pad.l, 16);
+      ctx.fillStyle = "#f4f4ed"; ctx.fillText(`Forward J–V (${logMode ? "Log" : "Linear"}) @ ${row.T} K`, pad.l, 16);
     } else if (activePlot === "ron") {
       const xOf = (v) => pad.l + ((v - 0.3) / 1.4) * pw;
       const yOf = (r) => pad.t + ph - (Math.min(11, r) / 11) * ph;
       [0, 2, 4, 6, 8, 10].forEach((r) => {
-        ctx.strokeStyle = "rgba(148,163,184,0.1)";
+        ctx.strokeStyle = "rgba(244,244,237,0.1)";
         ctx.beginPath(); ctx.moveTo(pad.l, yOf(r)); ctx.lineTo(W - pad.r, yOf(r)); ctx.stroke();
-        ctx.fillStyle = "#94a3b8"; ctx.fillText(`${r} mΩ·cm²`, 4, yOf(r) + 4);
+        ctx.fillStyle = "#a6aea0"; ctx.fillText(`${r} mΩ·cm²`, 4, yOf(r) + 4);
       });
 
       const drawRon = (phi, n, rsBase, col, labelAt1V) => {
@@ -372,27 +371,26 @@
           if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
         }
         ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.stroke();
-        // Mark 1.0 V exact thesis value
         ctx.beginPath(); ctx.arc(xOf(1.0), yOf(labelAt1V), 5, 0, Math.PI * 2);
         ctx.fillStyle = col; ctx.fill();
         ctx.fillText(`${labelAt1V.toFixed(2)} mΩ·cm² @ 1.0V`, xOf(1.0) + 10, yOf(labelAt1V) - 6);
       };
 
-      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(148,163,184,0.35)";
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(244,244,237,0.35)";
       ctx.beginPath(); ctx.moveTo(xOf(1.0), pad.t); ctx.lineTo(xOf(1.0), pad.t + ph); ctx.stroke();
       ctx.restore();
 
-      if (showW) drawRon(row.phiW, row.nW, row.ronW / 1000, "#38bdf8", row.ronW);
-      if (showN) drawRon(row.phiN, row.nN, row.ronN / 1000, "#fbbf24", row.ronN);
-      [0.4, 0.7, 1.0, 1.3, 1.6].forEach((v) => { ctx.fillStyle = "#94a3b8"; ctx.fillText(`${v.toFixed(1)} V`, xOf(v) - 12, H - 14); });
-      ctx.fillStyle = "#cbd5e1"; ctx.fillText(`Specific On-Resistance Ron–V @ ${row.T} K (Fig 8.6–8.7)`, pad.l, 16);
+      if (showW) drawRon(row.phiW, row.nW, row.ronW / 1000, "#d2ff00", row.ronW);
+      if (showN) drawRon(row.phiN, row.nN, row.ronN / 1000, "#e5a93b", row.ronN);
+      [0.4, 0.7, 1.0, 1.3, 1.6].forEach((v) => { ctx.fillStyle = "#a6aea0"; ctx.fillText(`${v.toFixed(1)} V`, xOf(v) - 12, H - 14); });
+      ctx.fillStyle = "#f4f4ed"; ctx.fillText(`Specific On-Resistance Ron–V @ ${row.T} K (Fig 8.6–8.7)`, pad.l, 16);
     } else if (activePlot === "barrier") {
       const xOf = (T) => pad.l + ((T - 285) / 230) * pw;
       const yOf = (phi) => pad.t + ph - ((phi - 0.35) / 0.45) * ph;
       [0.40, 0.50, 0.60, 0.70, 0.78].forEach((p) => {
-        ctx.strokeStyle = "rgba(148,163,184,0.1)";
+        ctx.strokeStyle = "rgba(244,244,237,0.1)";
         ctx.beginPath(); ctx.moveTo(pad.l, yOf(p)); ctx.lineTo(W - pad.r, yOf(p)); ctx.stroke();
-        ctx.fillStyle = "#94a3b8"; ctx.fillText(`${p.toFixed(2)} eV`, 6, yOf(p) + 4);
+        ctx.fillStyle = "#a6aea0"; ctx.fillText(`${p.toFixed(2)} eV`, 6, yOf(p) + 4);
       });
 
       const drawPhi = (key, col) => {
@@ -404,40 +402,34 @@
           ctx.beginPath(); ctx.arc(xOf(d.T), yOf(d[key]), isCur ? 7 : 4, 0, Math.PI * 2);
           ctx.fillStyle = col; ctx.fill();
           if (isCur) {
-            ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
-            ctx.fillStyle = "#fff"; ctx.fillText(`${d[key].toFixed(4)} eV`, xOf(d.T) - 24, yOf(d[key]) - 12);
+            ctx.strokeStyle = "#f4f4ed"; ctx.lineWidth = 2; ctx.stroke();
+            ctx.fillStyle = "#f4f4ed"; ctx.fillText(`${d[key].toFixed(4)} eV`, xOf(d.T) - 24, yOf(d[key]) - 12);
           }
         });
       };
-      if (showW) drawPhi("phiW", "#38bdf8");
-      if (showN) drawPhi("phiN", "#fbbf24");
-      [300, 350, 400, 450, 500].forEach((T) => { ctx.fillStyle = "#94a3b8"; ctx.fillText(`${T} K`, xOf(T) - 12, H - 14); });
-      ctx.fillStyle = "#cbd5e1"; ctx.fillText("Measured Barrier Height ΦB vs. Temperature (Tables 2 & 3 · Fig 8.8)", pad.l, 16);
+      if (showW) drawPhi("phiW", "#d2ff00");
+      if (showN) drawPhi("phiN", "#e5a93b");
+      [300, 350, 400, 450, 500].forEach((T) => { ctx.fillStyle = "#a6aea0"; ctx.fillText(`${T} K`, xOf(T) - 12, H - 14); });
+      ctx.fillStyle = "#f4f4ed"; ctx.fillText("Measured Barrier Height ΦB vs. Temperature (Tables 2 & 3 · Fig 8.8)", pad.l, 16);
     } else if (activePlot === "cv") {
-      // Dual plot: Left half C-V (-10 -> 0 V), Right half Mott-Schottky 1/C^2 vs V (Fig 8.9-8.10)
-      const midX = pad.l + pw * 0.48;
       const w1 = pw * 0.44, w2 = pw * 0.44, x2Start = pad.l + pw * 0.54;
-
       const x1 = (v) => pad.l + ((v + 10) / 10) * w1;
       const y1 = (c) => pad.t + ph - ((c - 0.8) / 3.0) * ph;
       const x2 = (v) => x2Start + ((v + 4.5) / 5.5) * w2;
       const y2 = (inv) => pad.t + ph - (inv / 6.0) * ph;
 
-      // Grid left
       [1.0, 2.0, 3.0, 3.8].forEach((c) => {
-        ctx.strokeStyle = "rgba(148,163,184,0.1)";
+        ctx.strokeStyle = "rgba(244,244,237,0.1)";
         ctx.beginPath(); ctx.moveTo(pad.l, y1(c)); ctx.lineTo(pad.l + w1, y1(c)); ctx.stroke();
-        ctx.fillStyle = "#94a3b8"; ctx.fillText(`${c.toFixed(1)}`, 22, y1(c) + 3);
+        ctx.fillStyle = "#a6aea0"; ctx.fillText(`${c.toFixed(1)}`, 22, y1(c) + 3);
       });
-      // Grid right
       [0, 2, 4, 6].forEach((iv) => {
-        ctx.strokeStyle = "rgba(148,163,184,0.1)";
+        ctx.strokeStyle = "rgba(244,244,237,0.1)";
         ctx.beginPath(); ctx.moveTo(x2Start, y2(iv)); ctx.lineTo(x2Start + w2, y2(iv)); ctx.stroke();
-        ctx.fillStyle = "#94a3b8"; ctx.fillText(`${iv}`, x2Start - 18, y2(iv) + 3);
+        ctx.fillStyle = "#a6aea0"; ctx.fillText(`${iv}`, x2Start - 18, y2(iv) + 3);
       });
 
       const plotCVPair = (ndScale, vbi, col) => {
-        // C-V
         ctx.beginPath();
         for (let i = 0; i <= 80; i++) {
           const v = -10 + (i / 80) * 9.8;
@@ -446,7 +438,6 @@
         }
         ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.stroke();
 
-        // 1/C^2 - V linear Mott-Schottky
         ctx.beginPath();
         for (let i = 0; i <= 50; i++) {
           const v = -4.2 + (i / 50) * 4.9;
@@ -456,30 +447,29 @@
         }
         ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.stroke();
       };
-      if (showW) plotCVPair(1.011, 1.06, "#38bdf8");
-      if (showN) plotCVPair(0.99, 0.94, "#fbbf24");
+      if (showW) plotCVPair(1.011, 1.06, "#d2ff00");
+      if (showN) plotCVPair(0.99, 0.94, "#e5a93b");
 
-      ctx.fillStyle = "#cbd5e1";
+      ctx.fillStyle = "#f4f4ed";
       ctx.fillText("C–V (-10 to 0 V · scaled)", pad.l, 16);
       ctx.fillText("Mott–Schottky 1/C²–V (ND ≈ 1.34 vs 1.31×10¹⁶ cm⁻³)", x2Start, 16);
-      [-10, -6, -2, 0].forEach((v) => { ctx.fillStyle = "#94a3b8"; ctx.fillText(`${v}V`, x1(v) - 8, H - 14); });
-      [-4, -2, 0].forEach((v) => { ctx.fillStyle = "#94a3b8"; ctx.fillText(`${v}V`, x2(v) - 8, H - 14); });
+      [-10, -6, -2, 0].forEach((v) => { ctx.fillStyle = "#a6aea0"; ctx.fillText(`${v}V`, x1(v) - 8, H - 14); });
+      [-4, -2, 0].forEach((v) => { ctx.fillStyle = "#a6aea0"; ctx.fillText(`${v}V`, x2(v) - 8, H - 14); });
     } else if (activePlot === "vrh") {
-      // Plot exact Table 4 VRH ln(J) vs T^-1.25 for -2.5V, -5V, -7.5V, -10V (Fig 8.12)
       const biases = [
-        { lbl: "-2.5 V (T0=3.23e9)", col: "#94a3b8", slope: -34800, intercept: 9.2 },
-        { lbl: "-5.0 V (T0=2.34e9)", col: "#fbbf24", slope: -32100, intercept: 8.6 },
-        { lbl: "-7.5 V (T0=2.64e9)", col: "#38bdf8", slope: -33200, intercept: 9.5 },
-        { lbl: "-10.0 V (T0=1.67e9)", col: "#34d399", slope: -29200, intercept: 8.4 },
+        { lbl: "-2.5 V (T0=3.23e9)", col: "#a6aea0", slope: -34800, intercept: 9.2 },
+        { lbl: "-5.0 V (T0=2.34e9)", col: "#e5a93b", slope: -32100, intercept: 8.6 },
+        { lbl: "-7.5 V (T0=2.64e9)", col: "#f4f4ed", slope: -33200, intercept: 9.5 },
+        { lbl: "-10.0 V (T0=1.67e9)", col: "#d2ff00", slope: -29200, intercept: 8.4 },
       ];
       const temps = [500, 475, 450, 425];
       const xOf = (invT125) => pad.l + ((invT125 - 0.00040) / 0.00016) * pw;
       const yOf = (lnJ) => pad.t + ph - ((lnJ + 10) / 8) * ph;
 
       [-10, -8, -6, -4, -2].forEach((lj) => {
-        ctx.strokeStyle = "rgba(148,163,184,0.1)";
+        ctx.strokeStyle = "rgba(244,244,237,0.1)";
         ctx.beginPath(); ctx.moveTo(pad.l, yOf(lj)); ctx.lineTo(W - pad.r, yOf(lj)); ctx.stroke();
-        ctx.fillStyle = "#94a3b8"; ctx.fillText(`${lj}`, 24, yOf(lj) + 3);
+        ctx.fillStyle = "#a6aea0"; ctx.fillText(`${lj}`, 24, yOf(lj) + 3);
       });
 
       biases.forEach((b, bIdx) => {
@@ -502,9 +492,9 @@
 
       temps.forEach((T) => {
         const xv = Math.pow(T, -1.25);
-        ctx.fillStyle = "#94a3b8"; ctx.fillText(`${T}K`, xOf(xv) - 10, H - 14);
+        ctx.fillStyle = "#a6aea0"; ctx.fillText(`${T}K`, xOf(xv) - 10, H - 14);
       });
-      ctx.fillStyle = "#cbd5e1"; ctx.fillText("Reverse VRH Fit: ln(J [A/cm²]) vs. T⁻¹·²⁵ (425–500 K · Fig 8.12 & Table 4)", pad.l, 16);
+      ctx.fillStyle = "#f4f4ed"; ctx.fillText("Reverse VRH Fit: ln(J [A/cm²]) vs. T⁻¹·²⁵ (425–500 K · Fig 8.12 & Table 4)", pad.l, 16);
     }
   }
 
@@ -570,77 +560,71 @@
 
     const svg = document.getElementById("fabSvg");
     const baseLayers = `
-      <rect width="560" height="310" rx="10" fill="#080f1a"/>
-      <!-- Si substrate -->
-      <rect x="90" y="246" width="380" height="34" rx="4" fill="#334155" stroke="#64748b"/>
-      <text x="280" y="268" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="12">Si Substrate (Mechanical &amp; Thermal Support)</text>
-      <!-- Buffer -->
-      <rect x="90" y="218" width="380" height="28" fill="#1e293b" stroke="#475569"/>
-      <text x="280" y="236" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">AlN / AlGaN Buffer Layer</text>
-      <!-- n+ GaN -->
-      <rect x="90" y="182" width="380" height="36" fill="#1d4ed8" fill-opacity="0.45" stroke="#60a5fa"/>
-      <text x="280" y="205" text-anchor="middle" fill="#dbeafe" font-family="monospace" font-size="12">1 µm n⁺-GaN (High-Doped Ohmic Layer)</text>
+      <rect width="560" height="310" rx="2" fill="#111513"/>
+      <rect x="90" y="246" width="380" height="34" fill="#2a3027" stroke="#687063"/>
+      <text x="280" y="268" text-anchor="middle" fill="#f4f4ed" font-family="monospace" font-size="12">Si Substrate (Mechanical &amp; Thermal Support)</text>
+      <rect x="90" y="218" width="380" height="28" fill="#1e2219" stroke="#52594d"/>
+      <text x="280" y="236" text-anchor="middle" fill="#a6aea0" font-family="monospace" font-size="11">AlN / AlGaN Buffer Layer</text>
+      <rect x="90" y="182" width="380" height="36" fill="#3a4a34" stroke="#8ea36c"/>
+      <text x="280" y="205" text-anchor="middle" fill="#f4f4ed" font-family="monospace" font-size="12">1 µm n⁺-GaN (High-Doped Ohmic Layer)</text>
     `;
 
     let upper = "";
     if (step === 1) {
       upper = `
-        <rect x="90" y="122" width="380" height="60" fill="#0284c7" fill-opacity="0.38" stroke="#38bdf8"/>
-        <text x="280" y="156" text-anchor="middle" fill="#e0f2fe" font-family="monospace" font-size="12">2 µm n⁻-GaN (Low-Doped Drift Region)</text>
-        <rect x="90" y="102" width="380" height="20" fill="#fbbf24" fill-opacity="0.32" stroke="#fbbf24"/>
-        <text x="280" y="116" text-anchor="middle" fill="#fef3c7" font-family="monospace" font-size="11">SiO₂ Dielectric Layer</text>
+        <rect x="90" y="122" width="380" height="60" fill="#264348" stroke="#85a8ad"/>
+        <text x="280" y="156" text-anchor="middle" fill="#f4f4ed" font-family="monospace" font-size="12">2 µm n⁻-GaN (Low-Doped Drift Region)</text>
+        <rect x="90" y="102" width="380" height="20" fill="#e5a93b" fill-opacity="0.34" stroke="#e5a93b"/>
+        <text x="280" y="116" text-anchor="middle" fill="#f4f4ed" font-family="monospace" font-size="11">SiO₂ Dielectric Layer</text>
       `;
     } else if (step === 2) {
       upper = `
-        <rect x="90" y="122" width="380" height="60" fill="#0284c7" fill-opacity="0.38" stroke="#38bdf8"/>
-        <text x="280" y="156" text-anchor="middle" fill="#e0f2fe" font-family="monospace" font-size="12">2 µm n⁻-GaN</text>
-        <rect x="90" y="102" width="380" height="20" fill="#fbbf24" fill-opacity="0.32" stroke="#fbbf24"/>
-        <text x="280" y="116" text-anchor="middle" fill="#fef3c7" font-family="monospace" font-size="11">SiO₂</text>
-        <rect x="90" y="68" width="190" height="34" fill="#10b981" fill-opacity="0.35" stroke="#34d399"/>
-        <text x="185" y="89" text-anchor="middle" fill="#d1fae5" font-family="monospace" font-size="11">Dual Photoresist Mask</text>
+        <rect x="90" y="122" width="380" height="60" fill="#264348" stroke="#85a8ad"/>
+        <text x="280" y="156" text-anchor="middle" fill="#f4f4ed" font-family="monospace" font-size="12">2 µm n⁻-GaN</text>
+        <rect x="90" y="102" width="380" height="20" fill="#e5a93b" fill-opacity="0.34" stroke="#e5a93b"/>
+        <text x="280" y="116" text-anchor="middle" fill="#f4f4ed" font-family="monospace" font-size="11">SiO₂</text>
+        <rect x="90" y="68" width="190" height="34" fill="#d2ff00" fill-opacity="0.28" stroke="#d2ff00"/>
+        <text x="185" y="89" text-anchor="middle" fill="#f4f4ed" font-family="monospace" font-size="11">Dual Photoresist Mask</text>
       `;
     } else if (step === 3) {
       upper = `
-        <rect x="90" y="122" width="380" height="60" fill="#0284c7" fill-opacity="0.38" stroke="#38bdf8"/>
-        <text x="280" y="156" text-anchor="middle" fill="#e0f2fe" font-family="monospace" font-size="12">2 µm n⁻-GaN (Right Window Exposed)</text>
-        <rect x="90" y="102" width="190" height="20" fill="#fbbf24" fill-opacity="0.32" stroke="#fbbf24"/>
-        <text x="185" y="116" text-anchor="middle" fill="#fef3c7" font-family="monospace" font-size="11">SiO₂</text>
-        <rect x="90" y="68" width="190" height="34" fill="#10b981" fill-opacity="0.35" stroke="#34d399"/>
-        <text x="185" y="89" text-anchor="middle" fill="#d1fae5" font-family="monospace" font-size="11">Photoresist</text>
-        <text x="375" y="66" text-anchor="middle" fill="#f43f5e" font-family="monospace" font-size="12">↓ ↓ Fluorine Dry Etch ↓ ↓</text>
+        <rect x="90" y="122" width="380" height="60" fill="#264348" stroke="#85a8ad"/>
+        <text x="280" y="156" text-anchor="middle" fill="#f4f4ed" font-family="monospace" font-size="12">2 µm n⁻-GaN (Right Window Exposed)</text>
+        <rect x="90" y="102" width="190" height="20" fill="#e5a93b" fill-opacity="0.34" stroke="#e5a93b"/>
+        <text x="185" y="116" text-anchor="middle" fill="#f4f4ed" font-family="monospace" font-size="11">SiO₂</text>
+        <rect x="90" y="68" width="190" height="34" fill="#d2ff00" fill-opacity="0.28" stroke="#d2ff00"/>
+        <text x="185" y="89" text-anchor="middle" fill="#f4f4ed" font-family="monospace" font-size="11">Photoresist</text>
+        <text x="375" y="66" text-anchor="middle" fill="#e05a3a" font-family="monospace" font-size="12">↓ ↓ Fluorine Dry Etch ↓ ↓</text>
       `;
     } else if (step === 4) {
       upper = `
-        <rect x="90" y="122" width="190" height="60" fill="#0284c7" fill-opacity="0.42" stroke="#38bdf8"/>
-        <text x="185" y="156" text-anchor="middle" fill="#e0f2fe" font-family="monospace" font-size="12">2 µm n⁻-GaN Mesa</text>
-        <rect x="90" y="102" width="190" height="20" fill="#fbbf24" fill-opacity="0.32" stroke="#fbbf24"/>
-        <text x="185" y="116" text-anchor="middle" fill="#fef3c7" font-family="monospace" font-size="11">SiO₂ Hard Mask</text>
-        <text x="375" y="138" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="12">↓ ↓ Chlorine Mesa Etch ↓ ↓</text>
+        <rect x="90" y="122" width="190" height="60" fill="#264348" stroke="#85a8ad"/>
+        <text x="185" y="156" text-anchor="middle" fill="#f4f4ed" font-family="monospace" font-size="12">2 µm n⁻-GaN Mesa</text>
+        <rect x="90" y="102" width="190" height="20" fill="#e5a93b" fill-opacity="0.34" stroke="#e5a93b"/>
+        <text x="185" y="116" text-anchor="middle" fill="#f4f4ed" font-family="monospace" font-size="11">SiO₂ Hard Mask</text>
+        <text x="375" y="138" text-anchor="middle" fill="#e5a93b" font-family="monospace" font-size="12">↓ ↓ Chlorine Mesa Etch ↓ ↓</text>
       `;
     } else if (step === 5) {
       upper = `
-        <rect x="90" y="122" width="190" height="60" fill="#0284c7" fill-opacity="0.42" stroke="#38bdf8"/>
-        <text x="185" y="156" text-anchor="middle" fill="#e0f2fe" font-family="monospace" font-size="12">2 µm n⁻-GaN (Cleaned)</text>
-        <path d="M295 140 Q340 120 385 140 T455 140" stroke="#38bdf8" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
-        <text x="375" y="118" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="12">HCl + H₂O Surface Treatment</text>
+        <rect x="90" y="122" width="190" height="60" fill="#264348" stroke="#85a8ad"/>
+        <text x="185" y="156" text-anchor="middle" fill="#f4f4ed" font-family="monospace" font-size="12">2 µm n⁻-GaN (Cleaned)</text>
+        <path d="M295 140 Q340 120 385 140 T455 140" stroke="#d2ff00" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+        <text x="375" y="118" text-anchor="middle" fill="#d2ff00" font-family="monospace" font-size="12">HCl + H₂O Surface Treatment</text>
       `;
     } else {
       upper = `
-        <rect x="90" y="122" width="190" height="60" fill="#0284c7" fill-opacity="0.42" stroke="#38bdf8"/>
-        <text x="185" y="156" text-anchor="middle" fill="#e0f2fe" font-family="monospace" font-size="12">2 µm n⁻-GaN Drift</text>
-        <!-- Conformal SiO2 Passivation -->
-        <path d="M225 112 H290 V172 H340 V182 H280 V122 H225 Z" fill="#fbbf24" fill-opacity="0.72" stroke="#fbbf24"/>
-        <text x="292" y="104" fill="#fbbf24" font-family="monospace" font-size="11">SiO₂ Passivation</text>
-        <!-- Schottky Ni/Au -->
-        <rect x="115" y="96" width="110" height="26" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1"/>
-        <rect x="115" y="66" width="110" height="30" fill="#eab308" fill-opacity="0.75" stroke="#fde047"/>
-        <text x="170" y="85" text-anchor="middle" fill="#04121f" font-family="monospace" font-size="11" font-weight="bold">Au (300nm)</text>
-        <text x="170" y="113" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="10">Ni Schottky</text>
-        <!-- Ohmic Ti/Al/Ti/Au -->
-        <rect x="342" y="154" width="108" height="28" fill="#818cf8" fill-opacity="0.42" stroke="#a78bfa"/>
-        <rect x="342" y="132" width="108" height="22" fill="#eab308" fill-opacity="0.75" stroke="#fde047"/>
-        <text x="396" y="147" text-anchor="middle" fill="#04121f" font-family="monospace" font-size="10" font-weight="bold">Au (55nm)</text>
-        <text x="396" y="172" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="10">Ti/Al/Ti Ohmic</text>
+        <rect x="90" y="122" width="190" height="60" fill="#264348" stroke="#85a8ad"/>
+        <text x="185" y="156" text-anchor="middle" fill="#f4f4ed" font-family="monospace" font-size="12">2 µm n⁻-GaN Drift</text>
+        <path d="M225 112 H290 V172 H340 V182 H280 V122 H225 Z" fill="#e5a93b" fill-opacity="0.82" stroke="#e5a93b"/>
+        <text x="292" y="104" fill="#e5a93b" font-family="monospace" font-size="11">SiO₂ Passivation</text>
+        <rect x="115" y="96" width="110" height="26" fill="#687063" stroke="#a6aea0"/>
+        <rect x="115" y="66" width="110" height="30" fill="#d2ff00" stroke="#111513"/>
+        <text x="170" y="85" text-anchor="middle" fill="#111513" font-family="monospace" font-size="11" font-weight="bold">Au (300nm)</text>
+        <text x="170" y="113" text-anchor="middle" fill="#f4f4ed" font-family="monospace" font-size="10">Ni Schottky</text>
+        <rect x="342" y="154" width="108" height="28" fill="#52594d" stroke="#a6aea0"/>
+        <rect x="342" y="132" width="108" height="22" fill="#d2ff00" stroke="#111513"/>
+        <text x="396" y="147" text-anchor="middle" fill="#111513" font-family="monospace" font-size="10" font-weight="bold">Au (55nm)</text>
+        <text x="396" y="172" text-anchor="middle" fill="#f4f4ed" font-family="monospace" font-size="10">Ti/Al/Ti Ohmic</text>
       `;
     }
     svg.innerHTML = baseLayers + upper;
@@ -851,13 +835,13 @@
     const xOf = (x) => pad.l + ((x - minX) / Math.max(1e-6, maxX - minX)) * pw;
     const yOf = (y) => pad.t + ph - ((y - minY) / Math.max(1e-12, maxY - minY)) * ph;
 
-    ctx.fillStyle = "#080f1a"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#111513"; ctx.fillRect(0, 0, W, H);
     ctx.font = "10px monospace";
 
     // Highlight fit window
     const fx1 = Math.max(pad.l, xOf(vMin)), fx2 = Math.min(W - pad.r, xOf(vMax));
     if (fx2 > fx1) {
-      ctx.fillStyle = "rgba(56, 189, 248, 0.10)";
+      ctx.fillStyle = "rgba(210, 255, 0, 0.1)";
       ctx.fillRect(fx1, pad.t, fx2 - fx1, ph);
     }
 
@@ -865,9 +849,9 @@
     for (let i = 0; i <= 4; i++) {
       const y = pad.t + (ph / 4) * i;
       const val = maxY - ((maxY - minY) / 4) * i;
-      ctx.strokeStyle = "rgba(148,163,184,0.1)";
+      ctx.strokeStyle = "rgba(244,244,237,0.1)";
       ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
-      ctx.fillStyle = "#94a3b8";
+      ctx.fillStyle = "#a6aea0";
       ctx.fillText(Math.abs(val) > 1000 ? val.toExponential(1) : val.toFixed(1), 6, y + 3);
     }
 
@@ -875,24 +859,24 @@
     pts.forEach((p) => {
       const inWin = p.x >= vMin && p.x <= vMax;
       ctx.beginPath(); ctx.arc(xOf(p.x), yOf(p.y), inWin ? 4 : 2.8, 0, Math.PI * 2);
-      ctx.fillStyle = inWin ? "#38bdf8" : "#64748b"; ctx.fill();
+      ctx.fillStyle = inWin ? "#d2ff00" : "#687063"; ctx.fill();
     });
 
     // Regression fit line
     ctx.beginPath();
     ctx.moveTo(xOf(vMin), yOf(reg.intercept + reg.slope * vMin));
     ctx.lineTo(xOf(vMax), yOf(reg.intercept + reg.slope * vMax));
-    ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2.4; ctx.stroke();
+    ctx.strokeStyle = "#f4f4ed"; ctx.lineWidth = 2.4; ctx.stroke();
 
     // X-axis numeric ticks
     for (let i = 0; i <= 4; i++) {
       const xv = minX + ((maxX - minX) / 4) * i;
-      ctx.fillStyle = "#94a3b8";
+      ctx.fillStyle = "#a6aea0";
       ctx.fillText(`${xv.toFixed(1)}`, xOf(xv) - 10, H - 18);
     }
 
-    ctx.fillStyle = "#cbd5e1"; ctx.fillText(yLbl, pad.l, 14);
-    ctx.fillStyle = "#94a3b8"; ctx.fillText(xLbl, W / 2 - 22, H - 5);
+    ctx.fillStyle = "#f4f4ed"; ctx.fillText(yLbl, pad.l, 14);
+    ctx.fillStyle = "#a6aea0"; ctx.fillText(xLbl, W / 2 - 22, H - 5);
   }
 
   document.querySelectorAll("[data-ext-mode]").forEach((btn) => {
