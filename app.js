@@ -101,7 +101,16 @@
       vrhSummaryDesc: "反向电流密度满足 <code>ln(J) ∝ T⁻¹·²⁵</code> 与强电场依赖，证实深能级缺陷辅助的<strong>变程跃迁（Variable Range Hopping）</strong>为反向主导漏电机理；随反偏从 -2.5 V 增至 -10 V，特征温度 T₀ 由 <code>3.23×10⁹ K</code> 降至 <code>1.67×10⁹ K</code>，激活局域态密度增至 <code>1.25×10¹⁷ cm⁻³·eV⁻¹</code>。",
       archTitle: "准垂直 GaN SBD 六步微纳制备工艺与结构交互演示",
       archDesc: "点击下方制备步骤，逐步查看从外延初始叠层到干法台面刻蚀、电极金属化与 SiO₂ 表面钝化的剖面结构演变（重构自论文图 6.1 与图 6.2）。",
+      fs1: "1. 外延基片",
+      fs2: "2. 光刻胶掩膜",
+      fs3: "3. 氟气刻蚀 SiO₂",
+      fs4: "4. 氯气台面刻蚀",
+      fs5: "5. HCl 表面清洗",
+      fs6: "6. 电极 + SiO₂ 钝化",
       archCompTitle: "为什么选择准垂直（Quasi-Vertical）架构？",
+      acLatT: "Lateral 横向",
+      acVerT: "Vertical 全垂直",
+      acQverT: "Quasi-Vertical 准垂直",
       acLat: "兼容 Si 衬底、2DEG 迁移率高，但芯片面积大、散热较弱。",
       acVer: "双面散热、耐压最高，但体单晶 GaN 衬底昂贵、位错密度控制难。",
       acQver: "兼顾 Si 衬底低成本与深层电流分布，显著降低导通电阻并具备 CMOS 集成潜力。",
@@ -168,7 +177,16 @@
       vrhSummaryDesc: "Reverse current density scales linearly with <code>T⁻¹·²⁵</code> and electric field E, confirming deep-trap-assisted <strong>Variable Range Hopping (VRH)</strong>. As bias increases from -2.5 V to -10 V, T₀ falls from <code>3.23×10⁹ K</code> to <code>1.67×10⁹ K</code> while localized state density rises to <code>1.25×10¹⁷ cm⁻³·eV⁻¹</code>.",
       archTitle: "Quasi-Vertical GaN SBD 6-Step Fabrication & Stack Explorer",
       archDesc: "Click through steps 1–6 to inspect how the epitaxial stack evolves through photolithography, dry mesa etching, chemical cleaning, metallization, and SiO₂ passivation (rebuilt from Fig. 6.1 & 6.2).",
+      fs1: "1. Epitaxy Stack",
+      fs2: "2. Photoresist Mask",
+      fs3: "3. Fluorine SiO₂ Etch",
+      fs4: "4. Chlorine Mesa Etch",
+      fs5: "5. HCl Clean",
+      fs6: "6. Electrodes & SiO₂",
       archCompTitle: "Why Quasi-Vertical GaN-on-Si Architecture?",
+      acLatT: "Lateral",
+      acVerT: "Vertical",
+      acQverT: "Quasi-Vertical",
       acLat: "CMOS/Si compatible with high 2DEG mobility, but large chip footprint and weaker heat spreading.",
       acVer: "Best breakdown voltage & double-sided cooling, but bulk GaN substrates are expensive with high dislocation density.",
       acQver: "Combines low-cost Si substrate with deeper vertical current spread, cutting on-resistance while retaining CMOS integration potential.",
@@ -198,7 +216,7 @@
     },
   };
 
-  let currentLang = localStorage.getItem("tianli_lang") || "zh";
+  let currentLang = localStorage.getItem("tianli_lang_pref") || "en";
   let activePlot = "jv";
   let activeDev = "both";
   let activeTemp = 500;
@@ -206,9 +224,12 @@
   let extMode = "iv";
   let lastExtResult = null;
 
-  function applyLang(lang) {
+  function applyLang(lang, persist = false) {
     currentLang = lang;
-    localStorage.setItem("tianli_lang", lang);
+    if (persist) {
+      localStorage.setItem("tianli_lang_pref", lang);
+      localStorage.setItem("tianli_lang", lang);
+    }
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     const dict = i18n[lang];
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -223,7 +244,7 @@
     updateExtLabel();
     runExtractor();
   }
-  document.getElementById("langToggle").addEventListener("click", () => applyLang(currentLang === "zh" ? "en" : "zh"));
+  document.getElementById("langToggle").addEventListener("click", () => applyLang(currentLang === "zh" ? "en" : "zh", true));
 
   // =========================================================================
   // 3. INTERACTIVE 300–500 K WORKBENCH PLOTS

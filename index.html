@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -31,8 +31,8 @@
 
       <div class="topbar-actions">
         <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">
-          <span class="lang-pill active" data-lang-label="zh">中</span>
-          <span class="lang-pill" data-lang-label="en">EN</span>
+          <span class="lang-pill" data-lang-label="zh">中</span>
+          <span class="lang-pill active" data-lang-label="en">EN</span>
         </button>
         <a class="btn btn-ghost btn-sm" href="./report.pdf" target="_blank" rel="noopener" data-i18n="navPdf">论文 PDF ↗</a>
         <a class="btn btn-ghost btn-sm" href="https://github.com/JefferyLegolas/gan-schottky-radiation-detector" target="_blank" rel="noopener">GitHub ↗</a>
@@ -234,12 +234,12 @@
             </p>
           </div>
           <div class="step-pills" id="fabSteps">
-            <button type="button" class="mini-pill active" data-step="1">1. 外延基片</button>
-            <button type="button" class="mini-pill" data-step="2">2. 光刻胶掩膜</button>
-            <button type="button" class="mini-pill" data-step="3">3. 氟气刻蚀 SiO₂</button>
-            <button type="button" class="mini-pill" data-step="4">4. 氯气台面刻蚀</button>
-            <button type="button" class="mini-pill" data-step="5">5. HCl 表面清洗</button>
-            <button type="button" class="mini-pill" data-step="6">6. 电极 + SiO₂ 钝化</button>
+            <button type="button" class="mini-pill active" data-step="1" data-i18n="fs1">1. Epitaxy Stack</button>
+            <button type="button" class="mini-pill" data-step="2" data-i18n="fs2">2. Photoresist Mask</button>
+            <button type="button" class="mini-pill" data-step="3" data-i18n="fs3">3. Fluorine SiO₂ Etch</button>
+            <button type="button" class="mini-pill" data-step="4" data-i18n="fs4">4. Chlorine Mesa Etch</button>
+            <button type="button" class="mini-pill" data-step="5" data-i18n="fs5">5. HCl Clean</button>
+            <button type="button" class="mini-pill" data-step="6" data-i18n="fs6">6. Electrodes &amp; SiO₂</button>
           </div>
         </div>
 
@@ -256,15 +256,15 @@
               <h4 data-i18n="archCompTitle">为什么选择准垂直（Quasi-Vertical）架构？</h4>
               <div class="arch-mini-grid">
                 <div>
-                  <strong>Lateral 横向</strong>
+                  <strong data-i18n="acLatT">Lateral</strong>
                   <span data-i18n="acLat">兼容 Si 衬底、2DEG 迁移率高，但芯片面积大、散热较弱。</span>
                 </div>
                 <div>
-                  <strong>Vertical 全垂直</strong>
+                  <strong data-i18n="acVerT">Vertical</strong>
                   <span data-i18n="acVer">双面散热、耐压最高，但体单晶 GaN 衬底昂贵、位错密度控制难。</span>
                 </div>
                 <div class="highlight-arch">
-                  <strong class="accent-sky">Quasi-Vertical 准垂直</strong>
+                  <strong class="accent-sky" data-i18n="acQverT">Quasi-Vertical</strong>
                   <span data-i18n="acQver">兼顾 Si 衬底低成本与深层电流分布，显著降低导通电阻并具备 CMOS 集成潜力。</span>
                 </div>
               </div>
