@@ -7,16 +7,17 @@
   <meta name="description" content="University of Liverpool BEng Final-Year Project by Tianli Shi: Quasi-vertical GaN Schottky Barrier Diode 300–500 K electrical characterization, SiO2 passivation trade-off, VRH leakage analysis, and free client-side B1500A I-V/C-V extractor." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23111718'/%3E%3Cpath d='M14 48 Q30 46 38 30 T52 14' stroke='%23d2ff00' stroke-width='4.5' fill='none' stroke-linecap='square'/%3E%3Cpath d='M14 48 Q24 44 30 26 T44 14' stroke='%23e5a93b' stroke-width='3' stroke-dasharray='4 3' fill='none'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./motion-pack.css" />
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
 
   <!-- Sticky Topbar -->
-  <header class="topbar">
+  <header class="topbar" id="topbar">
     <div class="container topbar-inner">
       <div class="brand-wrap">
-        <a class="back-hub" data-site-link="hub" href="https://jefferylegolas.github.io/" data-i18n="backHub">← 总主页</a>
-        <a href="#top" class="brand">
+        <a class="back-hub" data-magnetic data-site-link="hub" href="https://jefferylegolas.github.io/" data-i18n="backHub">← 总主页</a>
+        <a href="#top" class="brand" data-magnetic>
           <strong>Tianli Shi · 史天立</strong>
           <small data-i18n="brandSub">GaN Power &amp; Detector Characterization Lab</small>
         </a>
@@ -34,22 +35,25 @@
           <span class="lang-pill" data-lang-label="zh">中</span>
           <span class="lang-pill active" data-lang-label="en">EN</span>
         </button>
-        <a class="btn btn-ghost btn-sm" href="./report.pdf" target="_blank" rel="noopener" data-i18n="navPdf">论文 PDF ↗</a>
-        <a class="btn btn-ghost btn-sm" href="https://github.com/JefferyLegolas/gan-schottky-radiation-detector" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn btn-ghost btn-sm" data-magnetic href="./report.pdf" target="_blank" rel="noopener" data-i18n="navPdf">论文 PDF ↗</a>
+        <a class="btn btn-ghost btn-sm" data-magnetic href="https://github.com/JefferyLegolas/gan-schottky-radiation-detector" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
   </header>
 
   <main id="top">
     <!-- Hero Section -->
-    <section class="hero">
+    <section class="hero" data-section-label="01 / HERO" data-nav-theme="light" data-hero-grid>
+      <div class="km-watermark-layer" aria-hidden="true">
+        <span class="km-watermark-text" data-parallax-x="-170">SPACE-GRADE // GaN</span>
+      </div>
       <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">
+        <div class="hero-copy" data-parallax="-14">
+          <div class="eyebrow reveal-wipe">
             <span class="dot-live"></span>
             <span data-i18n="heroEyebrow">英国利物浦大学 · 电子与电气工程系本科毕业研究（2025）</span>
           </div>
-          <h1 data-i18n="heroTitle">
+          <h1 data-i18n="heroTitle" data-kinetic-text>
             航天用准垂直 <span class="accent-sky">GaN 肖特基器件</span>：300–500 K 电学权衡与变程跃迁（VRH）交互分析平台
           </h1>
           <p class="hero-lead" data-i18n="heroLead">
@@ -61,18 +65,18 @@
             <span><strong data-i18n="metaDevL">器件：</strong>Quasi-Vertical GaN-on-Si SBD · r = 60 µm</span>
           </div>
           <div class="hero-cta">
-            <a href="#workbench" class="btn btn-primary" data-i18n="ctaWork">探索 300–500 K 交互扫频台 ↓</a>
-            <a href="#extractor" class="btn btn-secondary" data-i18n="ctaTool">使用免费 I-V / C-V 参数提取器</a>
-            <a href="./report.pdf" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="ctaPdf">下载完整 68 页报告 PDF ↗</a>
+            <a href="#workbench" class="btn btn-primary" data-magnetic data-i18n="ctaWork">探索 300–500 K 交互扫频台 ↓</a>
+            <a href="#extractor" class="btn btn-secondary" data-magnetic data-i18n="ctaTool">使用免费 I-V / C-V 参数提取器</a>
+            <a href="./report.pdf" target="_blank" rel="noopener" class="btn btn-ghost" data-magnetic data-i18n="ctaPdf">下载完整 68 页报告 PDF ↗</a>
           </div>
         </div>
 
         <!-- Scientific Boundary Box -->
-        <aside class="boundary-card">
+        <aside class="boundary-card chamfer-dark" data-curtain="diag" data-parallax="20" data-tilt data-hover-preview data-preview-code="BND // PRE-RAD" data-preview-metric="IDEALITY n = 1.003–1.033" data-preview-tag="B1500A BASELINE">
           <div class="boundary-head">
             <span class="badge badge-sky" data-i18n="bndTag">STUDY BOUNDARY · 实验与结论边界</span>
           </div>
-          <ul class="boundary-list">
+          <ul class="boundary-list" data-stagger>
             <li>
               <strong data-i18n="bnd1T">已验证内容（辐照前基线）</strong>
               <span data-i18n="bnd1D">基于真实器件 B1500A 数据完成 300–500 K 正向 I–V/J–V、常温 C–V 及 425–500 K 反向漏电分析，所有理想因子均处于 <code>1.003–1.033</code> 极优区间。</span>
@@ -90,75 +94,78 @@
       </div>
 
       <!-- Core Passivation Trade-off Comparison Strip -->
-      <div class="container tradeoff-strip">
-        <div class="tf-card">
+      <div class="container tradeoff-strip" data-grid-focus data-stagger>
+        <div class="tf-card" data-vel-skew data-tilt data-hover-preview data-preview-code="TF-01 // VON" data-preview-metric="1.46 V vs 0.96 V (+52%)" data-preview-tag="100 A/cm²">
           <div class="tf-head">
             <span data-i18n="k1L">开启电压 Von (@ 100 A/cm²)</span>
-            <span class="tf-delta warn">+52%</span>
+            <span class="tf-delta warn" data-countup>+52%</span>
           </div>
           <div class="tf-bars">
-            <div class="tf-row"><span>With SiO₂</span><div class="bar-track"><div class="bar-fill sky" style="width:92%"></div></div><strong>1.46 V</strong></div>
-            <div class="tf-row"><span>No SiO₂</span><div class="bar-track"><div class="bar-fill amber" style="width:60%"></div></div><strong>0.96 V</strong></div>
+            <div class="tf-row"><span>With SiO₂</span><div class="bar-track"><div class="bar-fill sky" style="width:92%"></div></div><strong data-countup>1.46 V</strong></div>
+            <div class="tf-row"><span>No SiO₂</span><div class="bar-track"><div class="bar-fill amber" style="width:60%"></div></div><strong data-countup>0.96 V</strong></div>
           </div>
         </div>
 
-        <div class="tf-card">
+        <div class="tf-card" data-vel-skew data-tilt data-hover-preview data-preview-code="TF-02 // RON" data-preview-metric="4.22 vs 2.02 mΩ·cm² (2.09×)" data-preview-tag="500 K · 1.0 V">
           <div class="tf-head">
             <span data-i18n="k2L">比导通电阻 Ron (500 K, 1.0 V)</span>
-            <span class="tf-delta warn">2.09×</span>
+            <span class="tf-delta warn" data-countup>2.09×</span>
           </div>
           <div class="tf-bars">
-            <div class="tf-row"><span>With SiO₂</span><div class="bar-track"><div class="bar-fill sky" style="width:94%"></div></div><strong>4.22 mΩ·cm²</strong></div>
-            <div class="tf-row"><span>No SiO₂</span><div class="bar-track"><div class="bar-fill amber" style="width:45%"></div></div><strong>2.02 mΩ·cm²</strong></div>
+            <div class="tf-row"><span>With SiO₂</span><div class="bar-track"><div class="bar-fill sky" style="width:94%"></div></div><strong data-countup>4.22 mΩ·cm²</strong></div>
+            <div class="tf-row"><span>No SiO₂</span><div class="bar-track"><div class="bar-fill amber" style="width:45%"></div></div><strong data-countup>2.02 mΩ·cm²</strong></div>
           </div>
         </div>
 
-        <div class="tf-card">
+        <div class="tf-card" data-vel-skew data-tilt data-hover-preview data-preview-code="TF-03 // ΦB" data-preview-metric="0.6605 vs 0.3979 eV (+66%)" data-preview-tag="BARRIER GAIN">
           <div class="tf-head">
             <span data-i18n="k3L">肖特基势垒高度 ΦB (500 K)</span>
-            <span class="tf-delta good">+66%</span>
+            <span class="tf-delta good" data-countup>+66%</span>
           </div>
           <div class="tf-bars">
-            <div class="tf-row"><span>With SiO₂</span><div class="bar-track"><div class="bar-fill sky" style="width:90%"></div></div><strong>0.6605 eV</strong></div>
-            <div class="tf-row"><span>No SiO₂</span><div class="bar-track"><div class="bar-fill amber" style="width:54%"></div></div><strong>0.3979 eV</strong></div>
+            <div class="tf-row"><span>With SiO₂</span><div class="bar-track"><div class="bar-fill sky" style="width:90%"></div></div><strong data-countup>0.6605 eV</strong></div>
+            <div class="tf-row"><span>No SiO₂</span><div class="bar-track"><div class="bar-fill amber" style="width:54%"></div></div><strong data-countup>0.3979 eV</strong></div>
           </div>
         </div>
 
-        <div class="tf-card">
+        <div class="tf-card" data-vel-skew data-tilt data-hover-preview data-preview-code="TF-04 // ND" data-preview-metric="1.339 vs 1.309×10¹⁶ cm⁻³" data-preview-tag="MOTT-SCHOTTKY">
           <div class="tf-head">
             <span data-i18n="k4L">漂移层施主浓度 ND (C–V)</span>
-            <span class="tf-delta good">Δ &lt; 2.2%</span>
+            <span class="tf-delta good" data-countup>Δ &lt; 2.2%</span>
           </div>
           <div class="tf-bars">
-            <div class="tf-row"><span>With SiO₂</span><div class="bar-track"><div class="bar-fill sky" style="width:86%"></div></div><strong>1.339×10¹⁶</strong></div>
-            <div class="tf-row"><span>No SiO₂</span><div class="bar-track"><div class="bar-fill amber" style="width:84%"></div></div><strong>1.309×10¹⁶</strong></div>
+            <div class="tf-row"><span>With SiO₂</span><div class="bar-track"><div class="bar-fill sky" style="width:86%"></div></div><strong data-countup>1.339×10¹⁶</strong></div>
+            <div class="tf-row"><span>No SiO₂</span><div class="bar-track"><div class="bar-fill amber" style="width:84%"></div></div><strong data-countup>1.309×10¹⁶</strong></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Interactive Module 1: 300-500 K Passivation Trade-off Workbench -->
-    <section id="workbench" class="section section-alt">
+    <section id="workbench" class="section section-alt" data-section-label="02 / 300–500K" data-nav-theme="dark" data-divider-wipe data-dark-grid>
+      <div class="km-watermark-layer" aria-hidden="true">
+        <span class="km-watermark-text" data-parallax-x="170">300–500 K // SCHOTTKY</span>
+      </div>
       <div class="container">
         <div class="section-head">
           <div>
             <span class="section-kicker">INTERACTIVE CHARACTERIZATION · MODULE 01</span>
-            <h2 data-i18n="wbTitle">300–500 K 温度扫频与 SiO₂ 钝化权衡交互台</h2>
+            <h2 data-i18n="wbTitle" data-kinetic-text>300–500 K 温度扫频与 SiO₂ 钝化权衡交互台</h2>
             <p class="section-desc" data-i18n="wbDesc">
               全部重绘自论文第 8 章实测数据（告别模糊 PDF 截图），支持拖动温度滑块、切换钝化对比模式，并在正向 J–V、比导通电阻、势垒温度依赖、C–V 与反向 VRH 视图间实时切换。
             </p>
           </div>
           <div class="mode-tabs" role="tablist">
-            <button type="button" class="tab-btn active" data-plot="jv">Forward J–V</button>
-            <button type="button" class="tab-btn" data-plot="ron">Ron – V</button>
-            <button type="button" class="tab-btn" data-plot="barrier">ΦB(T) &amp; n(T)</button>
-            <button type="button" class="tab-btn" data-plot="cv">C–V &amp; 1/C²</button>
-            <button type="button" class="tab-btn" data-plot="vrh">Reverse VRH</button>
+            <button type="button" class="tab-btn active" data-magnetic data-plot="jv">Forward J–V</button>
+            <button type="button" class="tab-btn" data-magnetic data-plot="ron">Ron – V</button>
+            <button type="button" class="tab-btn" data-magnetic data-plot="barrier">ΦB(T) &amp; n(T)</button>
+            <button type="button" class="tab-btn" data-magnetic data-plot="cv">C–V &amp; 1/C²</button>
+            <button type="button" class="tab-btn" data-magnetic data-plot="vrh">Reverse VRH</button>
           </div>
         </div>
 
         <div class="wb-layout">
-          <div class="wb-chart-card">
+          <div class="wb-chart-card" data-curtain="up">
             <div class="wb-controls">
               <div class="temp-control">
                 <label for="tempSlider"><span data-i18n="lblTemp">当前温度 T</span>: <strong id="tempDisplay" class="accent-sky">500 K</strong></label>
@@ -166,9 +173,9 @@
                 <div class="temp-ticks"><span>300K</span><span>350K</span><span>400K</span><span>450K</span><span>500K</span></div>
               </div>
               <div class="device-toggles">
-                <button type="button" class="mini-pill active" data-dev="both" data-i18n="devBoth">双器件叠加对比</button>
-                <button type="button" class="mini-pill" data-dev="with">With SiO₂</button>
-                <button type="button" class="mini-pill" data-dev="without">Without SiO₂</button>
+                <button type="button" class="mini-pill active" data-magnetic data-dev="both" data-i18n="devBoth">双器件叠加对比</button>
+                <button type="button" class="mini-pill" data-magnetic data-dev="with">With SiO₂</button>
+                <button type="button" class="mini-pill" data-magnetic data-dev="without">Without SiO₂</button>
                 <label class="toggle-check" id="logScaleWrap">
                   <input id="logScaleToggle" type="checkbox" checked />
                   <span data-i18n="chkLog">对数纵轴 (Log J)</span>
@@ -187,8 +194,8 @@
             </div>
           </div>
 
-          <aside class="wb-side">
-            <div class="live-box">
+          <aside class="wb-side" data-grid-focus data-stagger>
+            <div class="live-box chamfer-dark" data-curtain="left" data-vel-skew data-tilt>
               <div class="live-box-head">
                 <span class="badge badge-sky" id="sideTempBadge">T = 500 K · MEASURED</span>
               </div>
@@ -208,12 +215,12 @@
               </div>
             </div>
 
-            <div class="insight-box" id="plotInsightBox">
+            <div class="insight-box chamfer-dark" id="plotInsightBox" data-curtain="left" data-vel-skew data-tilt>
               <h3 id="insightTitle">SiO₂ 钝化的双刃剑效应</h3>
               <p id="insightBody">引入 SiO₂ 表面钝化显著提高了有效肖特基势垒（全温区高出约 0.26 eV），抑制界面漏电路径；但同时也使 100 A/cm² 开启电压从 0.96 V 升至 1.46 V，500 K 下比导通电阻由 2.02 增至 4.22 mΩ·cm²。实际电源/探测器设计需按漏电与导通损耗目标进行取舍。</p>
             </div>
 
-            <div class="vrh-mini-box">
+            <div class="vrh-mini-box chamfer-dark" data-curtain="left" data-vel-skew data-tilt>
               <div class="vrh-title" data-i18n="vrhSummaryTitle">反向 VRH 输运核心结论（425–500 K）</div>
               <p data-i18n="vrhSummaryDesc">反向电流密度满足 <code>ln(J) ∝ T⁻¹·²⁵</code> 与强电场依赖，证实深能级缺陷辅助的<strong>变程跃迁（Variable Range Hopping）</strong>为反向主导漏电机理；随反偏从 -2.5 V 增至 -10 V，特征温度 T₀ 由 <code>3.23×10⁹ K</code> 降至 <code>1.67×10⁹ K</code>，激活局域态密度增至 <code>1.25×10¹⁷ cm⁻³·eV⁻¹</code>。</p>
             </div>
@@ -223,47 +230,50 @@
     </section>
 
     <!-- Interactive Module 2: 6-Step Fabrication Process & Device Architecture -->
-    <section id="architecture" class="section">
+    <section id="architecture" class="section" data-section-label="03 / PROCESS" data-nav-theme="light" data-divider-wipe>
+      <div class="km-watermark-layer" aria-hidden="true">
+        <span class="km-watermark-text" data-parallax-x="-170">SiO₂ // PASSIVATION</span>
+      </div>
       <div class="container">
         <div class="section-head">
           <div>
             <span class="section-kicker">FABRICATION &amp; STRUCTURE · MODULE 02</span>
-            <h2 data-i18n="archTitle">准垂直 GaN SBD 六步微纳制备工艺与结构交互演示</h2>
+            <h2 data-i18n="archTitle" data-kinetic-text>准垂直 GaN SBD 六步微纳制备工艺与结构交互演示</h2>
             <p class="section-desc" data-i18n="archDesc">
               点击下方制备步骤，逐步查看从外延初始叠层到干法台面刻蚀、电极金属化与 SiO₂ 表面钝化的剖面结构演变（重构自论文图 6.1 与图 6.2）。
             </p>
           </div>
           <div class="step-pills" id="fabSteps">
-            <button type="button" class="mini-pill active" data-step="1" data-i18n="fs1">1. Epitaxy Stack</button>
-            <button type="button" class="mini-pill" data-step="2" data-i18n="fs2">2. Photoresist Mask</button>
-            <button type="button" class="mini-pill" data-step="3" data-i18n="fs3">3. Fluorine SiO₂ Etch</button>
-            <button type="button" class="mini-pill" data-step="4" data-i18n="fs4">4. Chlorine Mesa Etch</button>
-            <button type="button" class="mini-pill" data-step="5" data-i18n="fs5">5. HCl Clean</button>
-            <button type="button" class="mini-pill" data-step="6" data-i18n="fs6">6. Electrodes &amp; SiO₂</button>
+            <button type="button" class="mini-pill active" data-magnetic data-step="1" data-i18n="fs1">1. Epitaxy Stack</button>
+            <button type="button" class="mini-pill" data-magnetic data-step="2" data-i18n="fs2">2. Photoresist Mask</button>
+            <button type="button" class="mini-pill" data-magnetic data-step="3" data-i18n="fs3">3. Fluorine SiO₂ Etch</button>
+            <button type="button" class="mini-pill" data-magnetic data-step="4" data-i18n="fs4">4. Chlorine Mesa Etch</button>
+            <button type="button" class="mini-pill" data-magnetic data-step="5" data-i18n="fs5">5. HCl Clean</button>
+            <button type="button" class="mini-pill" data-magnetic data-step="6" data-i18n="fs6">6. Electrodes &amp; SiO₂</button>
           </div>
         </div>
 
-        <div class="arch-grid">
-          <div class="arch-svg-card">
+        <div class="arch-grid" data-grid-focus>
+          <div class="arch-svg-card chamfer-card" data-curtain="diag" data-vel-skew data-tilt data-hover-preview data-preview-code="FAB // STACK" data-preview-metric="6-STEP QUASI-VERTICAL SBD" data-preview-tag="GaN-on-Si">
             <svg id="fabSvg" viewBox="0 0 560 310" class="fab-svg" role="img" aria-label="Quasi-vertical GaN fabrication cross-section"></svg>
           </div>
-          <div class="arch-info-card">
+          <div class="arch-info-card chamfer-card" data-curtain="left" data-vel-skew>
             <span class="badge badge-sky" id="fabStepBadge">STEP 1 / 6</span>
             <h3 id="fabStepTitle">初始外延层叠结构（GaN-on-Si）</h3>
             <p id="fabStepDesc">自下而上依次为：低成本、高热导 Si 衬底 → AlN/AlGaN 缓冲层（缓解高温外延晶格失配应力）→ 1 µm 高掺杂 n⁺-GaN 欧姆接触层 → 2 µm 低掺杂 n⁻-GaN 漂移区（决定击穿电压）→ 顶部 SiO₂ 保护介质层。</p>
 
             <div class="arch-compare">
               <h4 data-i18n="archCompTitle">为什么选择准垂直（Quasi-Vertical）架构？</h4>
-              <div class="arch-mini-grid">
-                <div>
+              <div class="arch-mini-grid" data-grid-focus data-stagger>
+                <div class="chamfer-card" data-tilt data-hover-preview data-preview-code="ARCH // 01" data-preview-metric="HIGH 2DEG MOBILITY · LARGE AREA" data-preview-tag="LATERAL">
                   <strong data-i18n="acLatT">Lateral</strong>
                   <span data-i18n="acLat">兼容 Si 衬底、2DEG 迁移率高，但芯片面积大、散热较弱。</span>
                 </div>
-                <div>
+                <div class="chamfer-card" data-tilt data-hover-preview data-preview-code="ARCH // 02" data-preview-metric="HIGHEST BV · EXPENSIVE BULK GaN" data-preview-tag="VERTICAL">
                   <strong data-i18n="acVerT">Vertical</strong>
                   <span data-i18n="acVer">双面散热、耐压最高，但体单晶 GaN 衬底昂贵、位错密度控制难。</span>
                 </div>
-                <div class="highlight-arch">
+                <div class="highlight-arch chamfer-card" data-tilt data-hover-preview data-preview-code="ARCH // 03" data-preview-metric="Si SUBSTRATE + DEEP CURRENT SPREAD" data-preview-tag="SELECTED">
                   <strong class="accent-sky" data-i18n="acQverT">Quasi-Vertical</strong>
                   <span data-i18n="acQver">兼顾 Si 衬底低成本与深层电流分布，显著降低导通电阻并具备 CMOS 集成潜力。</span>
                 </div>
@@ -275,17 +285,20 @@
     </section>
 
     <!-- Module 3: Complete Data Tables (Tables 2, 3, 4) & Core Equations -->
-    <section id="data" class="section section-alt">
+    <section id="data" class="section section-alt" data-section-label="04 / DATA" data-nav-theme="dark" data-divider-wipe data-dark-grid>
+      <div class="km-watermark-layer" aria-hidden="true">
+        <span class="km-watermark-text" data-parallax-x="170">VRH // LEAKAGE</span>
+      </div>
       <div class="container">
         <div class="section-head">
           <div>
             <span class="section-kicker">TABLES 2–4 &amp; PHYSICS MODELS · MODULE 03</span>
-            <h2 data-i18n="dataTitle">完整实测参数表与核心半导体物理方程</h2>
+            <h2 data-i18n="dataTitle" data-kinetic-text>完整实测参数表与核心半导体物理方程</h2>
           </div>
         </div>
 
-        <div class="tables-grid">
-          <div class="table-card">
+        <div class="tables-grid" data-grid-focus>
+          <div class="table-card chamfer-dark" data-curtain="up" data-vel-skew data-tilt data-hover-preview data-preview-code="TBL 2–3 // IV" data-preview-metric="ΦB 0.7497→0.6605 eV · n ≈ 1.018" data-preview-tag="300–500 K">
             <div class="table-head">
               <strong data-i18n="tb23Title">表 2 &amp; 表 3：300–500 K 肖特基势垒高度与理想因子对比</strong>
               <span class="mono-dim">Area = 1.13×10⁻⁴ cm²</span>
@@ -306,8 +319,8 @@
             </div>
           </div>
 
-          <div class="right-data-col">
-            <div class="table-card">
+          <div class="right-data-col" data-grid-focus>
+            <div class="table-card chamfer-dark" data-curtain="left" data-vel-skew data-tilt data-hover-preview data-preview-code="TBL 4 // VRH" data-preview-metric="T₀ 3.23→1.67×10⁹ K · N 1.25×10¹⁷" data-preview-tag="425–500 K">
               <div class="table-head">
                 <strong data-i18n="tb4Title">表 4：反向偏压 VRH 特征温度 T₀ 与局域态密度 N</strong>
                 <span class="mono-dim">With SiO₂ · a = 1 nm</span>
@@ -321,17 +334,17 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td class="mono">-2.5 V</td><td class="mono">3.23 × 10⁹</td><td class="mono">6.46 × 10¹⁶</td></tr>
-                  <tr><td class="mono">-5.0 V</td><td class="mono">2.34 × 10⁹</td><td class="mono">8.90 × 10¹⁶</td></tr>
-                  <tr><td class="mono">-7.5 V</td><td class="mono">2.64 × 10⁹</td><td class="mono">7.89 × 10¹⁶</td></tr>
-                  <tr><td class="mono">-10.0 V</td><td class="mono">1.67 × 10⁹</td><td class="mono accent-sky">1.25 × 10¹⁷</td></tr>
+                  <tr><td class="mono">-2.5 V</td><td class="mono" data-countup>3.23 × 10⁹</td><td class="mono" data-countup>6.46 × 10¹⁶</td></tr>
+                  <tr><td class="mono">-5.0 V</td><td class="mono" data-countup>2.34 × 10⁹</td><td class="mono" data-countup>8.90 × 10¹⁶</td></tr>
+                  <tr><td class="mono">-7.5 V</td><td class="mono" data-countup>2.64 × 10⁹</td><td class="mono" data-countup>7.89 × 10¹⁶</td></tr>
+                  <tr><td class="mono">-10.0 V</td><td class="mono" data-countup>1.67 × 10⁹</td><td class="mono accent-sky" data-countup>1.25 × 10¹⁷</td></tr>
                 </tbody>
               </table>
             </div>
 
-            <div class="eq-card">
+            <div class="eq-card chamfer-dark" data-curtain="left" data-vel-skew data-tilt data-hover-preview data-preview-code="EQ 7.2–7.15" data-preview-metric="TE · MOTT-SCHOTTKY · VRH" data-preview-tag="PHYSICS MODELS">
               <strong data-i18n="eqTitle">论文核心提取方程（Eq. 7.2 – 7.15）</strong>
-              <div class="eq-list">
+              <div class="eq-list" data-timeline-rail data-stagger>
                 <div><small>Forward I–V Linearization (7.2)</small><code>ln[ I / (1 − exp(−qV/kT)) ] = ln(Is) + qV / (nkT)</code></div>
                 <div><small>Schottky Barrier Height (7.3)</small><code>ΦB = (kT / q) · ln( A · A* · T² / Is )</code></div>
                 <div><small>Mott–Schottky Donor Density (7.7)</small><code>ND = (2 / qεsε0) · [ d(A²/C²) / dV ]⁻¹</code></div>
@@ -344,12 +357,15 @@
     </section>
 
     <!-- Module 4 (Side-Hustle Micro-Tool #2!): Free Client-Side B1500A Schottky I-V / C-V Extractor -->
-    <section id="extractor" class="section">
+    <section id="extractor" class="section" data-section-label="05 / EXTRACTOR" data-nav-theme="light" data-divider-wipe>
+      <div class="km-watermark-layer" aria-hidden="true">
+        <span class="km-watermark-text" data-parallax-x="-170">B1500A // EXTRACTOR</span>
+      </div>
       <div class="container">
         <div class="section-head">
           <div>
             <span class="section-kicker">FREE OPEN BROWSER TOOL · MODULE 04</span>
-            <h2 data-i18n="extTitle">B1500A 肖特基二极管 I–V / C–V 参数自动提取器</h2>
+            <h2 data-i18n="extTitle" data-kinetic-text>B1500A 肖特基二极管 I–V / C–V 参数自动提取器</h2>
             <p class="section-desc" data-i18n="extDesc">
               直接将论文第 7 章的公式做成浏览器零安装拟合工具。支持粘贴或拖拽你的 I–V（V, I）或 C–V（V, C）测试 CSV，自由选择 GaN / SiC / Si 常数预设并微调线性拟合区间，实时输出 ΦB、n、Is、Ron、ND 与回归 R²。
             </p>
@@ -357,17 +373,17 @@
           <span class="privacy-badge" data-i18n="extPrivacy">🔒 100% 本地浏览器计算 · 零数据上传</span>
         </div>
 
-        <div class="extractor-shell">
+        <div class="extractor-shell" data-curtain="up">
           <div class="ext-top-bar">
             <div class="ext-mode-group">
-              <button type="button" class="tab-btn active" data-ext-mode="iv" data-i18n="emIv">正向 I–V 提取（ΦB, n, Ron）</button>
-              <button type="button" class="tab-btn" data-ext-mode="cv" data-i18n="emCv">反向 C–V 提取（ND, Vbi）</button>
+              <button type="button" class="tab-btn active" data-magnetic data-ext-mode="iv" data-i18n="emIv">正向 I–V 提取（ΦB, n, Ron）</button>
+              <button type="button" class="tab-btn" data-magnetic data-ext-mode="cv" data-i18n="emCv">反向 C–V 提取（ND, Vbi）</button>
             </div>
             <div class="ext-preset-group">
-              <button id="loadDemoExtBtn" type="button" class="btn btn-primary btn-sm" data-i18n="btnDemoExt">载入 GaN 论文演示数据</button>
-              <button id="uploadExtCsvBtn" type="button" class="btn btn-secondary btn-sm" data-i18n="btnUpExt">上传 CSV 文件</button>
+              <button id="loadDemoExtBtn" type="button" class="btn btn-primary btn-sm" data-magnetic data-i18n="btnDemoExt">载入 GaN 论文演示数据</button>
+              <button id="uploadExtCsvBtn" type="button" class="btn btn-secondary btn-sm" data-magnetic data-i18n="btnUpExt">上传 CSV 文件</button>
               <input id="extCsvFile" type="file" accept=".csv,.txt" hidden />
-              <button id="exportExtJsonBtn" type="button" class="btn btn-ghost btn-sm" data-i18n="btnExpExt">导出参数 JSON</button>
+              <button id="exportExtJsonBtn" type="button" class="btn btn-ghost btn-sm" data-magnetic data-i18n="btnExpExt">导出参数 JSON</button>
             </div>
           </div>
 
@@ -408,28 +424,31 @@
               <div class="ext-chart-box">
                 <canvas id="extCanvas" width="600" height="250"></canvas>
               </div>
-              <div class="ext-metrics-grid" id="extMetricsGrid"></div>
+              <div class="ext-metrics-grid" id="extMetricsGrid" data-grid-focus></div>
             </div>
           </div>
 
           <!-- Side-Hustle Service CTA -->
-          <div class="service-banner">
+          <div class="service-banner chamfer-dark" data-curtain="left" data-vel-skew data-tilt data-hover-preview data-preview-code="SVC // LAB" data-preview-metric="PYTHON · MATLAB · ORIGIN PIPELINES" data-preview-tag="CUSTOM AUTOMATION">
             <div>
               <strong data-i18n="sbTitle">需要将 B1500A / 晶圆级多温区测试数据做成全自动批处理脚本与论文出图管线？</strong>
               <p data-i18n="sbDesc">提供 Python / MATLAB / Origin 自动化分析脚本与交互式器件展示页面定制服务。</p>
             </div>
-            <a class="btn btn-primary btn-sm" data-site-link="services" href="https://jefferylegolas.github.io/#services" data-i18n="sbBtn">查看定制服务与联系 →</a>
+            <a class="btn btn-primary btn-sm" data-magnetic data-site-link="services" href="https://jefferylegolas.github.io/#services" data-i18n="sbBtn">查看定制服务与联系 →</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Footer -->
-    <footer class="footer">
+    <footer id="footer" class="footer" data-section-label="06 / FOOTER" data-nav-theme="dark">
+      <div class="km-watermark-layer" aria-hidden="true">
+        <span class="km-watermark-text" data-parallax-x="150">LIVERPOOL BEng // 2025</span>
+      </div>
       <div class="container footer-inner">
         <div>
           <strong>Tianli Shi · 史天立</strong>
-          <p class="footer-note" data-i18n="footerNote">University of Liverpool BEng CS &amp; EE · UCL MSc Electrochemical Propulsion · 欢迎功率半导体、测试验证与工程工具合作。</p>
+          <p class="footer-note"><span id="typedFooterNote" data-i18n="footerNote" data-clip-reveal>University of Liverpool BEng CS &amp; EE · UCL MSc Electrochemical Propulsion · Open to power semiconductor &amp; test engineering collaborations.</span><span class="term-cursor" aria-hidden="true">▌</span></p>
         </div>
         <div class="footer-links">
           <a data-site-link="hub" href="https://jefferylegolas.github.io/" data-i18n="flHub">总主页</a>
@@ -439,8 +458,14 @@
         </div>
       </div>
     </footer>
+
+    <!-- Desktop Vertical Race-Lap Section Telemetry Rail (>=1280px) -->
+    <aside id="kmLapRail" class="km-lap-rail" aria-hidden="true"></aside>
   </main>
 
+  <!-- Desktop Floating Hover Telemetry Preview Follower -->
+  <div id="kmHoverPreview" class="km-hover-preview" aria-hidden="true"></div>
   <script src="./app.js"></script>
+  <script src="./motion-pack.js" defer></script>
 </body>
 </html>
