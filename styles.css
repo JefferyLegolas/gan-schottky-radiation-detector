@@ -70,7 +70,7 @@ code {
 .brand-wrap { display: flex; align-items: center; gap: 14px; }
 .back-hub {
   font-size: 0.76rem; font-family: var(--font-mono); font-weight: 700; text-transform: uppercase;
-  color: var(--ink); padding: 5px 10px; border-radius: 2px;
+  color: var(--ink); padding: 5px 10px; border-radius: 2px; white-space: nowrap;
   border: 1px solid var(--ink); background: var(--lime);
 }
 .back-hub:hover { background: var(--ink); color: var(--lime); }
@@ -85,7 +85,8 @@ code {
 }
 .nav-links a:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
-.topbar-actions { display: flex; align-items: center; gap: 8px; }
+.topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.topbar-actions .btn { white-space: nowrap; }
 .lang-btn {
   display: inline-flex; gap: 2px; padding: 2px; border-radius: 2px;
   background: var(--paper-2); border: 1px solid var(--line-light-strong); cursor: pointer;
@@ -394,4 +395,77 @@ code {
 }
 @media (max-width: 560px) {
   .tradeoff-strip, .arch-mini-grid, .ext-metrics-grid, .ext-params-grid { grid-template-columns: 1fr; }
+}
+
+/* =====================================================================
+   KINETIC EDITORIAL MOTION LAYER (Unified with Main Portfolio Hub)
+   ===================================================================== */
+:root { --ease-expo: cubic-bezier(0.19, 1, 0.22, 1); }
+
+.topbar { position: sticky; top: 0; backdrop-filter: blur(8px); background: rgba(244, 244, 237, 0.94); }
+.scroll-progress-bar {
+  position: fixed; top: 0; left: 0; height: 2.5px; width: 0%;
+  background: var(--ink); z-index: 120; pointer-events: none; transition: width 0.06s linear;
+}
+.section-kicker { position: relative; overflow: hidden; }
+.section-kicker::after {
+  content: ""; position: absolute; inset: 0; background: var(--lime);
+  transform: scaleX(0); transform-origin: left; pointer-events: none;
+}
+.section-kicker.in-view::after { animation: subLimeWipe 0.68s var(--ease-expo) forwards; }
+@keyframes subLimeWipe {
+  0% { transform: scaleX(0); transform-origin: left; }
+  45% { transform: scaleX(1); transform-origin: left; }
+  55% { transform: scaleX(1); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+
+.kinetic-reveal {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity 0.55s var(--ease-expo), transform 0.55s var(--ease-expo);
+}
+.kinetic-reveal.in-view { opacity: 1; transform: translateY(0); }
+
+.tf-card, .table-card, .ext-metric-card, .service-banner {
+  transition: transform 0.24s var(--ease-expo), border-color 0.2s, box-shadow 0.22s;
+}
+.tf-card:hover, .table-card:hover {
+  border-color: var(--ink); transform: translateY(-2px); box-shadow: 4px 4px 0 0 var(--lime);
+}
+.btn { transition: background-color 0.16s, color 0.16s, border-color 0.16s, transform 0.22s var(--ease-expo); }
+.back-hub { transition: background-color 0.16s, color 0.16s, transform 0.2s var(--ease-expo); }
+.back-hub:hover { transform: translateX(-2px); }
+
+.footer { position: relative; padding-top: 46px; border-top: 2px solid var(--lime); }
+.footer::before {
+  content: "LIVERPOOL BEng GaN SBD · TS // 2026";
+  position: absolute; top: -25px; left: 50%; transform: translateX(-50%);
+  background: var(--carbon); border: 2px solid var(--lime); border-bottom: none;
+  padding: 4px 18px 3px;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 100%, 0 100%);
+  font-family: var(--font-mono); font-size: 0.64rem; font-weight: 800; letter-spacing: 0.09em; color: var(--lime);
+  white-space: nowrap;
+}
+
+.sub-cursor-dot, .sub-cursor-ring { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .sub-cursor-dot {
+    display: block; position: fixed; top: 0; left: 0; width: 7px; height: 7px; border-radius: 1px;
+    background: var(--ink); pointer-events: none; z-index: 250; transform: translate(-100px, -100px);
+    transition: background-color 0.15s;
+  }
+  .sub-cursor-ring {
+    display: block; position: fixed; top: 0; left: 0; width: 26px; height: 26px; border-radius: 2px;
+    border: 1.5px solid rgba(17, 23, 24, 0.5); pointer-events: none; z-index: 249; transform: translate(-100px, -100px);
+    transition: width 0.2s var(--ease-expo), height 0.2s var(--ease-expo), border-color 0.16s, background-color 0.16s;
+  }
+  .sub-cursor-dot.on-dark { background: var(--lime); }
+  .sub-cursor-ring.on-dark { border-color: rgba(210, 255, 0, 0.72); }
+  .sub-cursor-ring.is-hover { width: 34px; height: 34px; border-color: var(--ink); background: rgba(210, 255, 0, 0.18); }
+  .sub-cursor-ring.on-dark.is-hover { border-color: var(--lime); background: rgba(210, 255, 0, 0.14); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-reveal { opacity: 1 !important; transform: none !important; }
+  .section-kicker::after, .sub-cursor-dot, .sub-cursor-ring { display: none !important; }
 }

@@ -934,4 +934,62 @@
   // Initial Boot
   document.getElementById("extRawText").value = generateDemoIV();
   applyLang(currentLang);
+
+  // Unified Kinetic Editorial Interaction Layer (Scroll Progress, Wipe Reveals, Precision Reticle, Magnetic CTAs)
+  (function initKineticLayer() {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const bar = document.createElement("div");
+    bar.className = "scroll-progress-bar";
+    document.body.appendChild(bar);
+    const updateBar = () => {
+      const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      bar.style.width = `${Math.min(100, Math.max(0, (window.scrollY / maxS) * 100)).toFixed(1)}%`;
+    };
+    window.addEventListener("scroll", updateBar, { passive: true });
+    updateBar();
+
+    if (reduced) return;
+    const targets = document.querySelectorAll(".section-kicker, .tf-card, .table-card, .boundary-card, .service-banner");
+    targets.forEach((el) => {
+      if (!el.classList.contains("section-kicker")) el.classList.add("kinetic-reveal");
+    });
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) { en.target.classList.add("in-view"); obs.unobserve(en.target); }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    targets.forEach((el) => obs.observe(el));
+
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      const dot = document.createElement("div"); dot.className = "sub-cursor-dot";
+      const ring = document.createElement("div"); ring.className = "sub-cursor-ring";
+      document.body.append(dot, ring);
+      let mx = -100, my = -100, rx = -100, ry = -100;
+      window.addEventListener("mousemove", (e) => {
+        mx = e.clientX; my = e.clientY;
+        dot.style.transform = `translate3d(${mx - 3.5}px, ${my - 3.5}px, 0)`;
+        const overDark = e.target.closest(".section-alt, .boundary-card, .wb-chart-col, .ext-chart-box, .service-banner, .footer");
+        dot.classList.toggle("on-dark", Boolean(overDark));
+        ring.classList.toggle("on-dark", Boolean(overDark));
+        ring.classList.toggle("is-hover", Boolean(e.target.closest("a, button")));
+      });
+      (function loop() {
+        rx += (mx - rx) * 0.2; ry += (my - ry) * 0.2;
+        const hw = ring.offsetWidth / 2;
+        ring.style.transform = `translate3d(${(rx - hw).toFixed(1)}px, ${(ry - hw).toFixed(1)}px, 0)`;
+        requestAnimationFrame(loop);
+      })();
+
+      document.querySelectorAll(".btn-primary, .back-hub").forEach((btn) => {
+        btn.addEventListener("mousemove", (e) => {
+          const r = btn.getBoundingClientRect();
+          btn.style.transform = `translate3d(${(((e.clientX - r.left) / r.width - 0.5) * 7).toFixed(1)}px, ${(((e.clientY - r.top) / r.height - 0.5) * 5).toFixed(1)}px, 0)`;
+        });
+        btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
+      });
+    }
+  })();
 })();
